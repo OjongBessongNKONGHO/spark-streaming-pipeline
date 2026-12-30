@@ -344,18 +344,16 @@ Deploying to AWS surfaced five issues that never appeared in local Docker testin
 | [DuckDB Analytics](https://github.com/OjongBessongNKONGHO/duckdb-analytics) | Analytical layer — 14 OLAP queries on pipeline data | DuckDB, Pandas, PyArrow, Click |
 | **Spark Streaming Pipeline** (this repo) | Unified stack — Spark, Delta Lake, dbt, Airflow, Terraform | Spark, Kafka, Delta Lake, dbt, Airflow, Terraform |
 | [Weather API](https://github.com/OjongBessongNKONGHO/weather-api) | REST API with async SQLAlchemy 2.0, Prometheus, Grafana | FastAPI, PostgreSQL, Docker |
+| [dbt + Snowflake Energy Analytics](https://github.com/OjongBessongNKONGHO/dbt-snowflake-energy-analytics) | Analytics engineering -- European energy markets | dbt, Snowflake, Jinja, SQLFluff |
 
 ---
 
 ## 👤 Author
 
 **Ojong Bessong NKONGHO**
-Data Engineering Student, BSc Computer Science, DSTI School of Engineering, Paris
+BSc Computer Science & Engineering, DSTI School of Engineering, Paris (Summa Cum Laude, 2026)
 
-MSc Data Engineering and AI — September 2026.
-
-Seeking Data Engineering internship immediately and apprenticeship (September 2026)
-
+Starting MSc Data Engineering for AI -- March 2027
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-nkongho--ojong-0077B5?style=flat&logo=linkedin)](https://linkedin.com/in/nkongho-ojong)
 [![GitHub](https://img.shields.io/badge/GitHub-OjongBessongNKONGHO-181717?style=flat&logo=github)](https://github.com/OjongBessongNKONGHO)
