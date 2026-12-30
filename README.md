@@ -19,35 +19,35 @@ This is the fifth project in my data engineering portfolio. The first four cover
 
 ## ✨ Key Features
 
-- **Production-grade Spark Structured Streaming** — micro-batch processing every 30 seconds with watermarking for late data handling and checkpointing for fault tolerance and exactly-once delivery semantics
+- **Production-grade Spark Structured Streaming**: micro-batch processing every 30 seconds with watermarking for late data handling and checkpointing for fault tolerance and exactly-once delivery semantics
 
-- **Three-topic Kafka architecture** — raw, validated and invalid streams give each message type its own dedicated lane, cleanly separating ingestion, validation and error handling without tangling routing and storage decisions
+- **Three-topic Kafka architecture**: raw, validated and invalid streams give each message type its own dedicated lane, cleanly separating ingestion, validation and error handling without tangling routing and storage decisions
 
-- **Avro + Confluent Schema Registry** — binary serialisation with schema evolution support — Avro weather records are 80% smaller than JSON equivalents, reducing storage costs, network load and throughput overhead at no cost to data fidelity
+- **Avro + Confluent Schema Registry**: binary serialisation with schema evolution support — Avro weather records are 80% smaller than JSON equivalents, reducing storage costs, network load and throughput overhead at no cost to data fidelity
 
-- **Delta Lake on S3** — ACID transactions, schema enforcement on write, time-travel queries and partitioning by year, month, day and hour for fast time-range scans — query the dataset as it existed at any past timestamp
+- **Delta Lake on S3**: ACID transactions, schema enforcement on write, time-travel queries and partitioning by year, month, day and hour for fast time-range scans — query the dataset as it existed at any past timestamp
 
-- **Delta Lake maintenance job** — `DeltaMaintenanceJob` runs OPTIMIZE to compact the small Parquet files that streaming micro-batches produce and VACUUM via the Python Delta API to physically remove orphaned data files. Uses VACUUM via the Python Delta API rather than SQL VACUUM to avoid a Windows signal-handling bug where SQL VACUUM kills the SparkContext. SparkSession is injected rather than created internally — the class is testable without a real cluster
+- **Delta Lake maintenance job**: `DeltaMaintenanceJob` runs OPTIMIZE to compact the small Parquet files that streaming micro-batches produce and VACUUM via the Python Delta API to physically remove orphaned data files. Uses VACUUM via the Python Delta API rather than SQL VACUUM to avoid a Windows signal-handling bug where SQL VACUUM kills the SparkContext. SparkSession is injected rather than created internally — the class is testable without a real cluster
 
-- **Airflow orchestration with maintenance scheduling** — hourly DAG with explicit task dependencies: `check_kafka >> check_delta >> run_batch_analysis >> run_delta_maintenance >> log_maintenance_run >> log_pipeline_run`. Maintenance runs after every batch write when compaction benefit is highest. Business logic lives in `jobs/maintenance_logger.py` with no Airflow dependency — DAG is a thin wrapper
+- **Airflow orchestration with maintenance scheduling**: hourly DAG with explicit task dependencies: `check_kafka >> check_delta >> run_batch_analysis >> run_delta_maintenance >> log_maintenance_run >> log_pipeline_run`. Maintenance runs after every batch write when compaction benefit is highest. Business logic lives in `jobs/maintenance_logger.py` with no Airflow dependency — DAG is a thin wrapper
 
-- **dbt analytical layer** — staging model cleans and standardises raw weather events, mart model aggregates daily city summaries — SQL transformations with built-in lineage tracking, column-level documentation and data quality tests
+- **dbt analytical layer**: staging model cleans and standardises raw weather events, mart model aggregates daily city summaries — SQL transformations with built-in lineage tracking, column-level documentation and data quality tests
 
-- **Pydantic v2 schema validation** — every weather record validated against a strict schema before entering Kafka — invalid records automatically routed to the invalid stream for investigation without blocking the main pipeline
+- **Pydantic v2 schema validation**: every weather record validated against a strict schema before entering Kafka — invalid records automatically routed to the invalid stream for investigation without blocking the main pipeline
 
-- **Exponential backoff retry** — API fetch retries up to 3 times with increasing delay before skipping a city — prevents transient network failures from causing data gaps
+- **Exponential backoff retry**: API fetch retries up to 3 times with increasing delay before skipping a city — prevents transient network failures from causing data gaps
 
-- **Kafka offset tracking** — every Delta Lake record linked to its exact Kafka partition and offset — full end-to-end message traceability from API call to storage
+- **Kafka offset tracking**: every Delta Lake record linked to its exact Kafka partition and offset — full end-to-end message traceability from API call to storage
 
-- **21 cities across 6 continents** — Paris, London, Berlin, Amsterdam, Madrid, New York, Toronto, Mexico City, São Paulo, Buenos Aires, Douala, Lagos, Nairobi, Cairo, Johannesburg, Tokyo, Mumbai, Dubai, Singapore, Seoul, Sydney — fetched every 30 seconds
+- **21 cities across 6 continents**: Paris, London, Berlin, Amsterdam, Madrid, New York, Toronto, Mexico City, São Paulo, Buenos Aires, Douala, Lagos, Nairobi, Cairo, Johannesburg, Tokyo, Mumbai, Dubai, Singapore, Seoul, Sydney — fetched every 30 seconds
 
-- **Pipeline observability** — PostgreSQL pipeline_runs metadata table records every run with start time, records processed, status and error messages — structured logging across all modules with INFO/WARNING/ERROR levels
+- **Pipeline observability**: PostgreSQL pipeline_runs metadata table records every run with start time, records processed, status and error messages — structured logging across all modules with INFO/WARNING/ERROR levels
 
-- **Full Docker Compose stack** — 10 services including Zookeeper, Kafka, Schema Registry, Kafka UI, PostgreSQL, producer, consumer and init scripts — running locally with a single `make up`
+- **Full Docker Compose stack**: 10 services including Zookeeper, Kafka, Schema Registry, Kafka UI, PostgreSQL, producer, consumer and init scripts — running locally with a single `make up`
 
-- **65 pytest unit tests** — producer, consumer, schema validation, Delta Lake integration, Delta Lake maintenance (OPTIMIZE/VACUUM), and Airflow maintenance logger — all tested without requiring a live cluster
+- **65 pytest unit tests**: producer, consumer, schema validation, Delta Lake integration, Delta Lake maintenance (OPTIMIZE/VACUUM), and Airflow maintenance logger — all tested without requiring a live cluster
 
-- **CI/CD pipeline** — GitHub Actions runs black formatting check and full test suite on every push
+- **CI/CD pipeline**: GitHub Actions runs black formatting check and full test suite on every push
 
 ---
 
